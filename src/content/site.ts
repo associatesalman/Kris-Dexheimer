@@ -53,15 +53,17 @@ export const retailers = missing<Retailer[]>(
 )
 export const goodreads = missing<string>('book.goodreads', __REVIEW__ && 'Goodreads listing URL for Distilled.', false)
 
+/**
+ * Hero copy supplied by Kris in her latest revisions (applied 2026-11-30). Replaces the earlier
+ * “7.5% stand up.” line and the cover tagline as description. The 7.5% bar moved to
+ * “A Light in the Darkness”.
+ */
 export const hero = {
   kicker: `${book.subtitle} by ${book.author}`,
   heading: book.shortTitle,
-  standUp: { figure: '7.5%', rest: 'stand up.' },
-  supporting: book.tagline,
+  headline: 'It only takes two',
+  description: 'An allegory about the small number of people who make change possible.',
   cta: 'Buy the Book',
-  barCaption: 'Are you part of the 7.5%?',
-  /** Describes the bar as an illustration of the book's idea, never as data or progress. */
-  barLabel: 'Illustration: a line with its first 7.5 percent marked in coral.',
 }
 
 export const lightInTheDarkness = {
@@ -69,18 +71,27 @@ export const lightInTheDarkness = {
   eyebrow: 'From Distilled',
   heading: 'A Light in the Darkness',
   figure: '7.5%',
-  /** The explanation itself, from the unnumbered chapter “A Light in the Darkness”. */
-  explanation: missing<string[]>(
+  /** Moved from the hero (2026-11-30). The bar's coral portion stays at exactly 7.5%. */
+  barCaption: 'Are you part of the 7.5%?',
+  /** Describes the bar as an illustration of the book's idea, never as data or progress. */
+  barLabel: 'Illustration: a line with its first 7.5 percent marked in coral.',
+  /**
+   * Client-supplied book messaging from Kris's second email of her latest revisions (applied
+   * 2026-11-30), which supersedes her first version of this section. Shown in her words, attributed
+   * through “From Distilled”; no independent research claim is added. Only typographic quotes applied.
+   * Replaces the long “Most people will follow orders…” paragraph and the three-question list.
+   */
+  explanation: approved<string>(
     'light.explanation',
-    __REVIEW__ &&
-      'Kris’s explanation of the 7.5% and “the two”, from the unnumbered chapter “A Light in the Darkness”, which Kris says begins on page 71 of the published Distilled. The only manuscript supplied (Distilled.pdf, an early ~20,000-word draft) does not contain this chapter: its PDF page 71 is the end of Chapter 16 “Equity”, and it has no printed page numbers. Needs the published Distilled text (or the final manuscript) to select the passage. The earlier Chapter 9 Milgram (92.5%) explanation has been withdrawn.',
+    'If just two people say, “This feels wrong,” then, according to Milgram, 90 percent of the crowd will gain the confidence to live their autonomy.',
+    'CLIENT 2026-11-30: passage supplied by Kris (second email, supersedes the first)',
   ),
-  /** Kris's suggested engagement lines (BRIEF), arranged as a lead-in plus one primary line. */
-  leadIn: approved('light.leadIn', ['Are you part of the 7.5%?', 'Do you want to be?'], 'BRIEF: client engagement lines'),
-  primary: approved(
-    'light.primary',
-    'Do you have the courage to be one of the two that stands up for change?',
-    'BRIEF: client engagement line',
+  /** Phrases given restrained coral emphasis, per Kris's latest reference. */
+  emphasis: ['two people', '90 percent'],
+  closing: approved<string>(
+    'light.closing',
+    'Do you have the courage to stand up for change?',
+    'CLIENT 2026-11-30: closing question supplied by Kris (second email)',
   ),
 }
 
@@ -113,20 +124,24 @@ export const aboutBook = {
   ],
   missingDetailsSummary: __REVIEW__ && 'Not yet supplied: formats, page count and ISBN. These rows appear once Kris provides them.',
   buyHeading: 'Buy the book',
+  /**
+   * Kris's selection (latest revisions, 2026-11-30): “Start at the top of page one. End at the end of
+   * the first paragraph on page 2 with, ‘Young people started listening to him, and they began to ask
+   * these same questions.’ Then add the link to buy to continue reading.”
+   * Printed book pages, not PDF viewer pages. The old fable excerpt from the early draft was withdrawn.
+   */
   excerpt: {
     heading: 'Read an excerpt',
-    from: 'From the Introduction',
-    paragraphs: draft<string[]>(
+    paragraphs: missing<string[]>(
       'book.excerpt',
-      __REVIEW__ && [
-        'Once upon a time, long long ago, a man coaxed a wolf away from his pack with the promise of free food and shelter. At first the wolf approached the man cautiously, but the man gave the wolf a treat. This went on for weeks. Then one day the man coaxed the wolf back to his laboratory. Although the wolf could not smell the natural air or feel the wind, it was warm and dry in the lab. The wolf became accustomed to life in the lab.',
-        'Although he often felt lonely, his basic needs were being met. And, over time, the wolf learned not to rely on his fellow wolves for comfort and support. He instead relied upon the man. Seeing their friend and brother get something for nothing, more wolves approached the man for free food and free shelter. The pack was disbanded.',
-        'As the wolf lived in captivity, he changed. He became domesticated. At first, the now domesticated dog looked somewhat like a German Shepherd — still fierce but loyal and obedient to the man. He felt strong and proud of his loyalty and willingness to protect the man. He also liked the comfort of the laboratory where he received food and shelter without effort. He didn’t mind the occasional jab. He didn’t mind the lack of freedom. He was safe and secure. He was important to the man. The man, at first, rewarded the dog for his loyalty with bones and strokes.',
-      ],
-      __REVIEW__ && 'Three consecutive paragraphs of the opening fable from an EARLY DRAFT of Distilled, word for word. Only typography changed (“--” set as a dash, straight quotes as curly). Shortened from six paragraphs; it stops before the laboratory shocks. Not from the “Who am I?” chapter. The wording may differ in the published edition: check against it before approval.',
-      __REVIEW__ && [{ file: MS_FILE, location: 'Introduction (opening fable)', pages: 'pp. 6–7', printedPages: NO_PRINTED, kind: 'exact excerpt' }],
+      __REVIEW__ &&
+        'Kris’s selection: the published Distilled from the top of printed page 1 through the end of the first paragraph on printed page 2, ending “Young people started listening to him, and they began to ask these same questions.” That sentence does not occur in the only manuscript on file (Distilled.pdf, an early ~20,000-word draft with no printed page numbers), so the passage cannot be located there. Needs the published Distilled text or final manuscript with printed page numbers. The earlier fable excerpt from the draft was withdrawn and must not be reused.',
     ),
-    previewCount: 2,
+    /** Shown below the excerpt only when both the excerpt and a real purchase URL exist. */
+    continueLabel: 'Buy the Book to Continue Reading',
+    continueNote:
+      __REVIEW__ &&
+      '“Buy the Book to Continue Reading” link: appears below the excerpt once a purchase URL is supplied (it uses the first retailer in book.retailers). None is configured, so no link is shown.',
   },
 }
 

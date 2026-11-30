@@ -11,7 +11,6 @@
   --on-dark: #f3ecdc;          /* cream text on charcoal: 16.6:1 */
   --on-dark-muted: #a9a9a6;    /* neutral grey: 8.3:1 on charcoal */
   --line-dark: #2b2b2b;        /* subtle neutral divider */
-  --track-dark: #3c3c3c;       /* 7.5% bar track */
   --field-dark: #6b6b6b;       /* form borders: 3.7:1 */
 
   /* Cream sections */
@@ -141,7 +140,7 @@ main:focus {
 /* Cormorant defaults to old-style figures; the 7.5% motif reads better with lining numerals. */
 .accent,
 .light__figure,
-.hero__caption {
+.light__caption {
   font-variant-numeric: lining-nums;
 }
 
@@ -534,7 +533,7 @@ main:focus {
   letter-spacing: -0.01em;
 }
 
-.hero__standup {
+.hero__headline {
   margin: 18px 0 0;
   font-family: var(--serif);
   font-size: clamp(32px, 4.2vw, 50px);
@@ -549,31 +548,6 @@ main:focus {
   font-size: 19px;
 }
 
-.hero__concept {
-  margin-top: 46px;
-  max-width: 420px;
-}
-
-.concept-bar {
-  position: relative;
-  height: 8px;
-  background: var(--track-dark);
-}
-
-.concept-bar__mark {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 7.5%;
-  background: var(--coral);
-}
-
-.hero__caption {
-  margin: 14px 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 22px;
-  line-height: 1.3;
-}
 
 @media (max-width: 760px) {
   .hero__grid {
@@ -594,10 +568,6 @@ main:focus {
   .hero__supporting {
     margin-top: 32px;
   }
-
-  .hero__concept {
-    margin-top: 40px;
-  }
 }
 
 /* ==========================================================================
@@ -615,6 +585,11 @@ main:focus {
   align-items: start;
 }
 
+/* Figure, bar and caption read as one unit, in that order. */
+.light__motif {
+  max-width: 360px;
+}
+
 .light__figure {
   margin: 0;
   font-family: var(--serif);
@@ -625,32 +600,51 @@ main:focus {
   letter-spacing: -0.02em;
 }
 
-.light__explanation {
-  margin-bottom: 8px;
+/* The book's 7.5% motif: a static line, exactly 7.5% coral. Illustration, not data. */
+.concept-bar {
+  position: relative;
+  height: 8px;
+  margin-top: clamp(22px, 2.6vw, 30px);
+  background: var(--line-cream);
 }
 
-.light__explanation p {
-  font-size: 19px;
+.concept-bar__mark {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7.5%;
+  background: var(--coral);
 }
 
-/* Secondary lines: a quiet lead-in to the primary question. */
-.light__lead {
-  margin: 28px 0 0;
+.light__caption {
+  margin: 14px 0 0;
   font-family: var(--serif);
   font-style: italic;
-  font-size: clamp(22px, 2.2vw, 26px);
-  line-height: 1.35;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--on-cream);
+}
+
+/* Kris's passage: italic, with restrained coral emphasis on two phrases. */
+.light__passage {
+  max-width: 34ch;
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(24px, 2.5vw, 30px);
+  line-height: 1.4;
   color: var(--on-cream-muted);
 }
 
-.light__lead .accent {
+.light__em {
+  font-variant-numeric: lining-nums;
+  font-style: italic;
+  font-weight: 500;
   color: var(--coral-deep);
-  font-style: normal;
 }
 
-/* The primary engagement line carries the section. */
+/* The closing question carries the section. */
 .light__primary {
-  margin: 22px 0 0;
+  margin: clamp(28px, 3vw, 36px) 0 0;
   padding-top: 24px;
   border-top: 2px solid var(--coral);
   max-width: 22ch;
@@ -725,19 +719,15 @@ main:focus {
   border-top: 1px solid var(--line-dark);
 }
 
-.excerpt__from {
-  margin: -8px 0 22px;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--on-dark-muted);
-}
-
 .excerpt__text p {
   max-width: 60ch;
   font-family: var(--serif);
   font-size: clamp(20px, 2.2vw, 23px);
   line-height: 1.6;
+}
+
+.excerpt__continue {
+  margin-top: 28px;
 }
 
 @media (max-width: 760px) {

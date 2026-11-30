@@ -71,12 +71,13 @@ incoming/        Drop zone for newly supplied files (also private)
 |---|---|---|
 | Original cover, 1838×2775 | `public/book-image.png` | Untouched master |
 | Resized cover copies (720 and 1200 px) | `public/images/distilled-in-america-cover-*.jpg` | Used in the hero, same proportions |
-| Social sharing image (1200×630) | `public/images/og-distilled.png` | Uses the unaltered cover |
+| Social sharing image (1200×630) | `public/images/og-distilled.png` | Uses the unaltered cover; regenerated 2026-11-30 with the new hero copy (“It only takes two”, no bar) |
 | Author portrait | `public/Kristine Author Pic (1).jpg` | Used in About Kris |
 | Red-door photo and three other photos | `public/` | Not used |
 | Interim favicon (flask motif from the cover) | `public/favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Interim, needs approval; not the kaha logo |
 | Distilled manuscript, EARLY DRAFT (~20,000 words, supplied as `Distilled.pdf`) | `private/manuscripts/Distilled-in-America_manuscript_working-draft.pdf` | Identity verified by contents (see `private/manuscripts/MANUSCRIPT-IDENTIFICATION.md`). Its Ch. 15 “Who am I?” belongs to *The Upside of Down* per Kris. Drafts carry source records (file, section, PDF page, printed page, excerpt/selection/summary). Never place it in `public/`; `check:launch` fails if a document appears there or in `dist/` |
-| Published Distilled text: unnumbered chapter “A Light in the Darkness”, from p. 71 | — | Missing (blocker for the 7.5% / “the two” explanation) |
+| “A Light in the Darkness” passage | `src/content/site.ts` (`light.explanation`) | Resolved 2026-11-30: Kris supplied the short passage herself (second email), attributed “From Distilled”. The chapter text is no longer needed for this section |
+| Published Distilled text or final manuscript **with printed page numbers** | — | Missing (blocker for `book.excerpt`: Kris's selection runs from the top of printed p. 1 to the end of the first paragraph on printed p. 2, ending “Young people started listening to him, and they began to ask these same questions.” That sentence is not in the early draft on file) |
 | *The Upside of Down* files | — | Missing |
 | kaha publishing logo, transparent (2508×2508 RGBA PNG) | `public/Kaha_Publishing_Logo png transparent.png` | Untouched master, supplied 2026-11-20; replaces the earlier opaque JPG. Alpha verified: fully transparent outside the badge |
 | Resized logo copies (160 and 240 px, alpha preserved) | `public/images/kaha-logo-*.png` | Used in the footer at 80 px (72 px on mobile); same artwork and proportions |

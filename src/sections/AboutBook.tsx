@@ -1,51 +1,37 @@
-import { useState } from 'react'
 import { Content, MissingNote, Paragraphs } from '../components/ContentBlock'
 import { visible } from '../components/visibility'
 import { isReview } from '../config/mode'
 import { aboutBook as content, goodreads, retailers } from '../content/site'
 
+/**
+ * Kris's selection, shown in full, followed by a link to buy the book to continue reading.
+ * The link uses a real configured purchase URL (the first retailer) and never renders without one.
+ */
 function Excerpt() {
-  const { paragraphs, previewCount, heading, from } = content.excerpt
-  const [expanded, setExpanded] = useState(false)
+  const { paragraphs, heading, continueLabel, continueNote } = content.excerpt
   if (!visible(paragraphs) && !isReview) return null
+  const purchase = retailers.status === 'approved' ? retailers.value?.[0] : undefined
 
   return (
     <div className="excerpt">
       <h3 className="subheading">{heading}</h3>
       <Content entry={paragraphs}>
-        {(paras) => {
-          const preview = paras.slice(0, previewCount)
-          const rest = paras.slice(previewCount)
-          return (
-            <>
-              <p className="excerpt__from">{from}</p>
-              <div className="excerpt__text">
-                {preview.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
-                {rest.length > 0 && (
-                  <div id="excerpt-more" hidden={!expanded}>
-                    {rest.map((p, i) => (
-                      <p key={i}>{p}</p>
-                    ))}
-                  </div>
-                )}
-              </div>
-              {rest.length > 0 && (
-                <button
-                  type="button"
-                  className="text-button"
-                  aria-expanded={expanded}
-                  aria-controls="excerpt-more"
-                  onClick={() => setExpanded((e) => !e)}
-                >
-                  {expanded ? 'Show less' : 'Continue reading'}
-                </button>
-              )}
-            </>
-          )
-        }}
+        {(paras) => (
+          <div className="excerpt__text">
+            {paras.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        )}
       </Content>
+      {purchase ? (
+        <a className="btn btn--outline excerpt__continue" href={purchase.href} target="_blank" rel="noopener">
+          {continueLabel}
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      ) : (
+        <MissingNote compact note={continueNote} />
+      )}
     </div>
   )
 }

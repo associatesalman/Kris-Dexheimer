@@ -1,5 +1,4 @@
 import { visible } from '../components/visibility'
-import { ConceptBar } from '../components/ConceptBar'
 import { isReview } from '../config/mode'
 import { book, hero, retailers } from '../content/site'
 
@@ -15,9 +14,7 @@ export function Hero() {
           <h1 id="hero-heading" className="hero__title">
             {hero.heading}
           </h1>
-          <p className="hero__standup">
-            <span className="accent">{hero.standUp.figure}</span> {hero.standUp.rest}
-          </p>
+          <p className="hero__headline">{hero.headline}</p>
         </div>
 
         <div className="hero__cover">
@@ -34,16 +31,12 @@ export function Hero() {
         </div>
 
         <div className="hero__body">
-          <p className="hero__supporting">{hero.supporting}</p>
+          <p className="hero__supporting">{hero.description}</p>
           {showBuy && (
             <a className="btn btn--primary" href="#buy">
               {hero.cta}
             </a>
           )}
-          <div className="hero__concept">
-            <ConceptBar label={hero.barLabel} />
-            <p className="hero__caption">{hero.barCaption}</p>
-          </div>
         </div>
       </div>
     </section>
