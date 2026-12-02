@@ -15,3 +15,14 @@ export const isReview: boolean = __REVIEW__
  * `npm run check:launch`. Set to `isReview` temporarily for an internal annotated pass.
  */
 export const showAnnotations: boolean = false
+
+/**
+ * Draft WEBSITE COPY visible in every build, production included. ON for the client-review
+ * iteration (user authorization 2026-12-01): “displaying the existing website draft copy in the
+ * production build … authorizes visibility, not client approval.” Statuses stay `draft`, notes and
+ * source records stay review-only (stripped from production), and check:launch still lists them.
+ * Draft values meant for the site are written WITHOUT `__REVIEW__ &&` in src/content/site.ts so
+ * they survive the production build; internal reference drafts keep it and stay review-only.
+ * Set to false before final launch to show approved copy only.
+ */
+export const showDrafts: boolean = true

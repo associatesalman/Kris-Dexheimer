@@ -139,7 +139,8 @@ export const aboutBook = {
   openingLine: bookOneLiner,
   synopsis: draft<string[]>(
     'book.synopsis',
-    __REVIEW__ && [
+    // Website copy: kept in production builds while showDrafts is on (status stays draft).
+    [
       'Distilled in America opens with a fable. A wolf, coaxed away from his pack with the promise of free food and shelter, slowly becomes a beagle in a laboratory cage.',
       'From there, Kris Dexheimer moves between allegory, personal story and Platonic dialogue to examine obedience, comfort and freedom in present-day America, and what we give up when we stop thinking for ourselves. Drawing on history and on studies of obedience such as Stanley Milgram’s experiments, the book invites readers to ask their own questions and to find their voice.',
     ],
@@ -211,7 +212,8 @@ export const aboutKris = {
   },
   bio: draft<string[]>(
     'kris.bio',
-    __REVIEW__ && [
+    // Website copy: kept in production builds while showDrafts is on (status stays draft).
+    [
       'Kris Dexheimer lives in a small village in the heartland of America. She grew up on a farm, earned a BA in International Relations from the University of Wisconsin–Milwaukee, later returned to school for a Master of Arts, and works as a librarian, where she hosts a book club.',
       'She is a mother and a wife. Distilled in America is the book she wrote when, in her words, she was “no longer quiet.”',
     ],

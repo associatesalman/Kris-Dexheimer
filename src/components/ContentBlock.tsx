@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { isReview, showAnnotations } from '../config/mode'
+import { isReview, showAnnotations, showDrafts } from '../config/mode'
 import type { Entry } from '../content/status'
 
 /** Internal note for content that hasn't been supplied. Rendered only while showAnnotations is on. */
@@ -16,8 +16,8 @@ export function MissingNote({ note, compact = false }: { note: string | false; c
 /**
  * Renders an inventory entry:
  *  - approved: its content.
- *  - draft: in review mode, its content (plain, or marked “Draft for approval” while
- *    showAnnotations is on); omitted in production. Its status is unchanged either way.
+ *  - draft: its content, in review mode or while showDrafts is on (plain; marked “Draft for
+ *    approval” only in review mode with showAnnotations on). Its status is unchanged either way.
  *  - missing: nothing on the page (an internal note only while showAnnotations is on).
  */
 export function Content<T>({
@@ -31,9 +31,8 @@ export function Content<T>({
   collapseSources?: boolean
 }) {
   if (entry.status === 'approved' && entry.value !== null) return <>{children(entry.value)}</>
-  if (!isReview) return null
-  if (entry.status === 'draft' && entry.value !== null) {
-    if (!showAnnotations) return <>{children(entry.value)}</>
+  if (entry.status === 'draft' && entry.value !== null && (isReview || showDrafts)) {
+    if (!isReview || !showAnnotations) return <>{children(entry.value)}</>
     return (
       <div className="draft">
         <p className="draft__tag">
@@ -63,6 +62,7 @@ export function Content<T>({
       </div>
     )
   }
+  if (!isReview) return null
   return <MissingNote note={entry.note} />
 }
 

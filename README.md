@@ -35,10 +35,14 @@ All copy lives in `src/content/site.ts`. Each item is registered in the content 
 | Status | Production build | Review build |
 |---|---|---|
 | `approved(…)` | Shown | Shown |
-| `draft(…)` | Hidden | Shown as plain content (label and source only when `showAnnotations` is on) |
+| `draft(…)` | Shown as plain content while `showDrafts` is on (client-review iteration, 2026-12-01); hidden when off. Notes and sources never ship | Shown as plain content (label and source only when `showAnnotations` is on) |
 | `missing(…)` | Hidden (optional blocks are omitted cleanly) | Hidden (an “Awaiting content” note only when `showAnnotations` is on) |
 
 Visible annotations (banner, draft tags, source notes, “Awaiting content” boxes, “Link pending” labels) are switched off by `showAnnotations` in `src/config/mode.ts` (since 2026-12-01), so the review version looks like the finished site while still including drafts. Statuses are unchanged; `npm run check:launch` lists every draft and missing item.
+
+`showDrafts` in `src/config/mode.ts` (ON since 2026-12-01, user authorization) lets draft website copy (synopsis, bio) appear in the production build too. It authorizes visibility, not approval: statuses stay `draft`. Draft values meant for the site are written without `__REVIEW__ &&` so they survive the build; internal reference drafts keep it. Turn it off before final launch to ship approved copy only.
+
+**Deploying:** build command `npm run build`, publish directory `dist`, Node 22.18 or newer. Never deploy `dist-review/` or use `--mode review`.
 
 When Kris approves a draft, change `draft(` to `approved(`. When content arrives, replace `missing(` with `approved(` and the value.
 
