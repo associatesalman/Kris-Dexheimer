@@ -12,8 +12,9 @@ const allNavigation = [
   { label: 'FAQ', href: '#faq' },
   /** Points at the Book Club Kit section; shown only while that section is active. */
   { label: 'Book Club', href: '#book-club', when: sections.bookClub.active },
-  /** Shown only while the newsletter section is active. */
+  /** Left column of the closing cream section; shown while the newsletter is active. */
   { label: 'Newsletter', href: '#newsletter', when: sections.newsletter.active },
+  /** Right column of the closing cream section. */
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -27,17 +28,15 @@ export const integrations: {
    */
   newsletterEndpoint: string | null
   /**
-   * POST endpoint of a contact form service. Not selected. While it is null the contact form is
-   * not displayed (in any mode) and the Contact section shows the email link instead, so this
-   * endpoint is not a launch requirement. The form code is kept in src/sections/Contact.tsx.
+   * POST endpoint of a contact form service that delivers to Kris's inbox (contact.email,
+   * dexheimer.kris@gmail.com). NOT CONFIGURED: no form service account or existing configuration
+   * was found (checked 2026-12-01). An email address alone is not a submission endpoint. While it is
+   * null the form validates, then says the message was not sent. Required for launch.
    */
   contactEndpoint: string | null
 } = {
   newsletterEndpoint: null,
   contactEndpoint: null,
 }
-
-/** The contact form is displayed only once a real endpoint is connected. */
-export const contactFormEnabled = integrations.contactEndpoint !== null
 
 export const siteDomain = 'krisdexheimer.com'

@@ -17,8 +17,9 @@ Requires Node.js 22.18+ (developed on Node 24, which runs the TypeScript launch 
 
 ```sh
 npm install
-npm run dev             # production view: approved content only
-npm run dev:review      # review view: drafts and missing-content notes shown
+npm run dev             # local review view (default): drafts, labels and missing-content notes shown
+npm run dev:review      # same as npm run dev (kept as an alias)
+npm run dev:production  # local production view: approved content only, as deployed
 npm run build           # production build -> dist/
 npm run build:review    # review build -> dist-review/ (includes unpublished pages)
 npm run preview         # serve dist/
@@ -34,15 +35,19 @@ All copy lives in `src/content/site.ts`. Each item is registered in the content 
 | Status | Production build | Review build |
 |---|---|---|
 | `approved(…)` | Shown | Shown |
-| `draft(…)` | Hidden | Shown, marked “Draft for Kris’s approval” with its source |
-| `missing(…)` | Hidden (optional blocks are omitted cleanly) | “Awaiting content” note |
+| `draft(…)` | Hidden | Shown as plain content (label and source only when `showAnnotations` is on) |
+| `missing(…)` | Hidden (optional blocks are omitted cleanly) | Hidden (an “Awaiting content” note only when `showAnnotations` is on) |
+
+Visible annotations (banner, draft tags, source notes, “Awaiting content” boxes, “Link pending” labels) are switched off by `showAnnotations` in `src/config/mode.ts` (since 2026-12-01), so the review version looks like the finished site while still including drafts. Statuses are unchanged; `npm run check:launch` lists every draft and missing item.
 
 When Kris approves a draft, change `draft(` to `approved(`. When content arrives, replace `missing(` with `approved(` and the value.
 
 - **Form endpoints:** `src/config/site.ts`. While an endpoint is `null`, its form doesn't render in production. In review mode it validates input but states plainly that nothing was sent.
+  - Since 2026-12-01 both forms sit in one cream section above the footer (`src/sections/StayConnected.tsx`: Stay in the Loop left, Contact right) and render in every build. While an endpoint is `null`, a valid submission says the form is not connected and nothing was sent; success is never simulated. Both endpoints are launch blockers.
   - Newsletter: pending. Kris has no newsletter account yet (confirmed 2026-11-20); no provider is set up.
-  - Contact: the Contact section shows Kris's confirmed email as a mailto link. The contact form code is kept but displayed (in any mode) only once `contactEndpoint` is set, so the endpoint isn't a launch requirement.
-- **Deferred sections:** `src/config/sections.ts`. The Book Club Kit and Spirited are deferred for this iteration, and the Newsletter section is hidden until an account is connected (2026-11-20): hidden in production and review builds, nav links removed, code and content kept. `check:launch` lists their items as deferred, not blockers. Set `active: true` to bring one back.
+  - Contact: no form service configured. Intended delivery inbox: `contact.email` (dexheimer.kris@gmail.com), set inside the form service; the address alone is not an endpoint.
+- **Retailer links:** `retailerOptions` and `goodreads` in `src/content/site.ts` (Amazon, Barnes & Noble, Bookshop, Ingram, Add to Goodreads). Only approved, verified URLs render; review mode shows the rest as labelled placeholders. `check:launch` requires at least one.
+- **Deferred sections:** `src/config/sections.ts`. The Book Club Kit and Spirited are deferred for this iteration, (2026-11-20): hidden in production and review builds, nav links removed, code and content kept. `check:launch` lists their items as deferred, not blockers. Set `active: true` to bring one back.
 - **Secondary page publishing:** `src/config/pages.ts`. The Upside of Down page is built only in review mode until `published: true`.
 - **Styles and design tokens:** `src/styles/global.css`. The interface uses only charcoal, cream, neutral greys and coral. Gold appears only inside the cover artwork.
 

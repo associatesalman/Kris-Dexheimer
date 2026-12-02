@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --mode review",
     "dev:review": "vite --mode review",
+    "dev:production": "vite",
     "build": "tsc -b && vite build",
     "build:review": "tsc -b && vite build --mode review",
     "lint": "oxlint",

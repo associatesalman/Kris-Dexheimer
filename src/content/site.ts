@@ -1,5 +1,5 @@
 import { pages } from '../config/pages.ts'
-import { approved, draft, missing } from './status.ts'
+import { approved, draft, missing, type Entry } from './status.ts'
 
 /*
  * All site copy and the content inventory in one place.
@@ -46,12 +46,45 @@ export const book = {
 
 export type Retailer = { label: string; href: string }
 
-/** Purchase destinations. Add only real, verified URLs. */
-export const retailers = missing<Retailer[]>(
-  'book.retailers',
-  __REVIEW__ && 'Retailer URLs for Distilled (e.g. Amazon, Barnes & Noble, Bookshop). None supplied or verified. Until they exist, the hero “Buy the Book” button is hidden in the production build.',
+/** Approved one-line description of the book, used in the hero and as the opening line of the book section. */
+const bookOneLiner = 'An allegory about the small number of people who make change possible.'
+
+/**
+ * Retailer destinations, one inventory entry each, in the order of the reference layout.
+ * Add only real, verified, book-specific URLs (change `missing(` to `approved(`). Only approved
+ * destinations render as links; in review mode the others show as labelled placeholders, and in the
+ * production build they are omitted. Individually optional: the launch check requires at least one.
+ */
+export const retailerOptions: { key: string; label: string; href: Entry<string> }[] = [
+  { key: 'amazon', label: 'Amazon', href: missing<string>('book.retailer.amazon', __REVIEW__ && 'Amazon product page for Distilled in America. Not supplied or verified.', false) },
+  { key: 'barnesNoble', label: 'Barnes & Noble', href: missing<string>('book.retailer.barnesNoble', __REVIEW__ && 'Barnes & Noble product page for Distilled in America. Not supplied or verified.', false) },
+  { key: 'bookshop', label: 'Bookshop', href: missing<string>('book.retailer.bookshop', __REVIEW__ && 'Bookshop.org product page for Distilled in America. Not supplied or verified.', false) },
+  {
+    key: 'ingram',
+    label: 'Ingram',
+    href: missing<string>(
+      'book.retailer.ingram',
+      __REVIEW__ && 'Requested 2026-12-01. Needs a verified, book-specific Ingram destination for Distilled in America (for example the title’s public Ingram listing, supplied by Kris or kaha publishing). No such URL has been supplied or found; a generic Ingram login page must not be used.',
+      false,
+    ),
+  },
+]
+
+/**
+ * TEMPORARY development destination for every retailer button that has no verified URL yet
+ * (user instruction 2026-12-01: “temporarily link every button to https://krisdexheimer.com/”).
+ * NOT a retailer link and never counted as one: the entries above stay `missing`, the hero
+ * “Buy the Book” and “Buy the Book to Continue Reading” links ignore it, and `npm run check:launch`
+ * blocks launch while it is in use. Replace each with a verified URL, then set this to null.
+ */
+export const temporaryRetailerHref: string | null = 'https://krisdexheimer.com/'
+
+/** Purchase links that may be shown in the current build: approved ones always, none otherwise. */
+export const availableRetailers: Retailer[] = retailerOptions.flatMap((r) =>
+  r.href.status === 'approved' && r.href.value ? [{ label: r.label, href: r.href.value }] : [],
 )
-export const goodreads = missing<string>('book.goodreads', __REVIEW__ && 'Goodreads listing URL for Distilled.', false)
+
+export const goodreads = missing<string>('book.goodreads', __REVIEW__ && 'Goodreads listing URL for Distilled (for the “Add to Goodreads” button). Not supplied or verified.', false)
 
 /**
  * Hero copy supplied by Kris in her latest revisions (applied 2026-11-30). Replaces the earlier
@@ -62,7 +95,7 @@ export const hero = {
   kicker: `${book.subtitle} by ${book.author}`,
   heading: book.shortTitle,
   headline: 'It only takes two',
-  description: 'An allegory about the small number of people who make change possible.',
+  description: bookOneLiner,
   cta: 'Buy the Book',
 }
 
@@ -96,7 +129,14 @@ export const lightInTheDarkness = {
 }
 
 export const aboutBook = {
-  heading: 'About the Book',
+  /** Reference-style book section (2026-12-01). */
+  heading: 'The book',
+  /**
+   * Opening line under the heading. Replaces the cover tagline “A cautionary tale of compliance,
+   * control, and the cost of comfort.” in this section (instruction 2026-12-01). The tagline is still
+   * printed on the cover, so the cover’s alt text keeps it.
+   */
+  openingLine: bookOneLiner,
   synopsis: draft<string[]>(
     'book.synopsis',
     __REVIEW__ && [
@@ -122,8 +162,12 @@ export const aboutBook = {
     missing<string>('book.pages', __REVIEW__ && 'Page count of the published edition.', false),
     missing<string>('book.isbn', __REVIEW__ && 'ISBN(s) of the published edition.', false),
   ],
-  missingDetailsSummary: __REVIEW__ && 'Not yet supplied: formats, page count and ISBN. These rows appear once Kris provides them.',
+  missingDetailsSummary: __REVIEW__ && 'Not yet supplied: formats, page count and ISBN. The reference layout has no details list; these can be added once Kris provides them.',
   buyHeading: 'Buy the book',
+  goodreadsLabel: 'Add to Goodreads',
+  pendingLinksNote:
+    __REVIEW__ &&
+    'Retailer buttons are shown as placeholders without links (user instruction 2026-12-01: show the buttons, no hrefs yet). Add each verified URL in src/content/site.ts to make it a working link.',
   /**
    * Kris's selection (latest revisions, 2026-11-30): “Start at the top of page one. End at the end of
    * the first paragraph on page 2 with, ‘Young people started listening to him, and they began to ask
@@ -137,11 +181,20 @@ export const aboutBook = {
       __REVIEW__ &&
         'Kris’s selection: the published Distilled from the top of printed page 1 through the end of the first paragraph on printed page 2, ending “Young people started listening to him, and they began to ask these same questions.” That sentence does not occur in the only manuscript on file (Distilled.pdf, an early ~20,000-word draft with no printed page numbers), so the passage cannot be located there. Needs the published Distilled text or final manuscript with printed page numbers. The earlier fable excerpt from the draft was withdrawn and must not be reused.',
     ),
+    /**
+     * Layout placeholder requested by the user (2026-12-01), text taken from the reference sample.
+     * Shown in the excerpt area in local development / review only while book.excerpt is missing;
+     * `__REVIEW__ &&` keeps it out of the production bundle. Not book text and not approved copy:
+     * replace it by supplying the real passage in `paragraphs` above.
+     */
+    placeholder:
+      __REVIEW__ &&
+      'Placeholder: the opening lines of Chapter One appear here, set large and easy to read, with a link to continue.',
     /** Shown below the excerpt only when both the excerpt and a real purchase URL exist. */
     continueLabel: 'Buy the Book to Continue Reading',
     continueNote:
       __REVIEW__ &&
-      '“Buy the Book to Continue Reading” link: appears below the excerpt once a purchase URL is supplied (it uses the first retailer in book.retailers). None is configured, so no link is shown.',
+      '“Buy the Book to Continue Reading” link: appears below the excerpt once a purchase URL is configured (it uses the first available retailer link). None is configured, so no link is shown.',
   },
 }
 
@@ -257,8 +310,12 @@ export const spirited = {
 
 export const newsletter = {
   heading: 'Stay in the Loop',
-  /** PENDING: Kris confirmed on 2026-11-20 that she has no newsletter account yet (see integrations.newsletterEndpoint). */
-  intro: missing<string[]>('newsletter.intro', __REVIEW__ && 'One line on what subscribers will receive.', false),
+  /** Supplied in the 2026-12-01 instructions. The provider is still PENDING (see integrations.newsletterEndpoint). */
+  intro: approved<string[]>(
+    'newsletter.intro',
+    ['News, excerpts and the occasional note from Kris. No pop-ups, ever.'],
+    'BRIEF 2026-12-01: newsletter description supplied in the latest instructions',
+  ),
   emailLabel: 'Email address',
   submitLabel: 'Sign up',
   consent: missing<string>(
@@ -270,11 +327,14 @@ export const newsletter = {
 export const contact = {
   heading: 'Contact',
   intro: missing<string[]>('contact.intro', __REVIEW__ && 'Short contact invitation.', false),
-  emailLabel: 'Email',
-  /** Confirmed by Kris on 2026-11-20. Shown as a mailto link while no contact form service is connected. */
+  /**
+   * Confirmed by Kris on 2026-11-20. Since 2026-12-01 it is the intended DELIVERY inbox for the
+   * contact form service (not displayed as a separate contact block). An address alone is not a
+   * submission endpoint: see integrations.contactEndpoint.
+   */
   email: approved<string>('contact.email', 'dexheimer.kris@gmail.com', 'CLIENT 2026-11-20: contact email confirmed by Kris'),
-  /** Used by the contact form, which is hidden until integrations.contactEndpoint is set. */
-  submitLabel: 'Send message',
+  subjectOptions: ['General enquiry', 'Book enquiry', 'Other'],
+  submitLabel: 'Send Message',
 }
 
 export const upsideOfDown = {

@@ -2,7 +2,7 @@ import { Content, Paragraphs } from '../components/ContentBlock'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
 import { ReviewBanner } from '../components/ReviewBanner'
-import { isReview } from '../config/mode'
+import { isReview, showAnnotations } from '../config/mode'
 import { upsideOfDown as content } from '../content/site'
 
 /**
@@ -59,7 +59,7 @@ export function UpsideOfDownPage() {
                   </ul>
                 )}
               </Content>
-              {isReview && (
+              {isReview && showAnnotations && (
                 <div className="secondary__held">
                   <h2 className="subheading">{content.heldMaterialLabel}</h2>
                   <Paragraphs entry={content.heldMaterial} />

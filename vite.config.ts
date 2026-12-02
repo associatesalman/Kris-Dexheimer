@@ -7,6 +7,8 @@ const page = (p: string) => fileURLToPath(new URL(p, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
+  // `npm run dev` runs in review mode, so local development shows drafts and status labels.
+  // `vite build` (npm run build) uses the default production mode: no review content.
   const review = mode === 'review'
   const input: Record<string, string> = { main: page('./index.html') }
   // Unfinished secondary pages are built only for review, never for production.

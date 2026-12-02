@@ -4,11 +4,10 @@ import { ReviewBanner } from '../components/ReviewBanner'
 import { AboutBook } from '../sections/AboutBook'
 import { AboutKris } from '../sections/AboutKris'
 import { BookClubSpirited } from '../sections/BookClubSpirited'
-import { Contact } from '../sections/Contact'
 import { Faq } from '../sections/Faq'
 import { Hero } from '../sections/Hero'
 import { LightInTheDarkness } from '../sections/LightInTheDarkness'
-import { Newsletter } from '../sections/Newsletter'
+import { StayConnected } from '../sections/StayConnected'
 
 export function HomePage() {
   return (
@@ -27,8 +26,8 @@ export function HomePage() {
         <Faq />
         {/* Deferred in all builds for now; see src/config/sections.ts. */}
         <BookClubSpirited />
-        <Newsletter />
-        <Contact />
+        {/* Stay in the Loop (left) + Contact (right) on one cream background, directly above the footer. */}
+        <StayConnected />
       </main>
       <Footer />
     </>

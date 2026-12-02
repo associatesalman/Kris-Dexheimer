@@ -1,6 +1,5 @@
 import { Content, Paragraphs } from '../components/ContentBlock'
 import { visible } from '../components/visibility'
-import { isReview } from '../config/mode'
 import { aboutKris as content } from '../content/site'
 
 export function AboutKris() {
@@ -25,7 +24,7 @@ export function AboutKris() {
           </h2>
           <Paragraphs entry={content.bio} />
 
-          {(visible(note.text) || isReview) && (
+          {visible(note.text) && (
             <div className="note">
               <h3 className="label">{note.label}</h3>
               <Content entry={note.text}>
@@ -40,7 +39,7 @@ export function AboutKris() {
             </div>
           )}
 
-          {(visible(thoughts.items) || isReview) && (
+          {visible(thoughts.items) && (
             <div className="thoughts">
               <h3 className="label">{thoughts.label}</h3>
               <Content entry={thoughts.items}>

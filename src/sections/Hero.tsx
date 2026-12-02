@@ -1,11 +1,9 @@
-import { visible } from '../components/visibility'
-import { isReview } from '../config/mode'
-import { book, hero, retailers } from '../content/site'
+import { availableRetailers, book, hero } from '../content/site'
 
 export function Hero() {
-  // A “Buy the Book” button that leads nowhere would mislead, so it appears only
-  // when purchase links exist (or, in review mode, so the layout can be reviewed).
-  const showBuy = visible(retailers) || isReview
+  // A “Buy the Book” button that leads only to unlinked retailer buttons would mislead,
+  // so it appears once at least one real purchase link is configured.
+  const showBuy = availableRetailers.length > 0
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="wrap hero__grid">

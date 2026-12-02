@@ -5,11 +5,11 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { pages } from '../src/config/pages.ts'
 import { isDeferred, sections } from '../src/config/sections.ts'
-import { contactFormEnabled, integrations } from '../src/config/site.ts'
+import { integrations } from '../src/config/site.ts'
 
 // Content modules read the compile-time flag; enable review data before loading them.
 ;(globalThis as { __REVIEW__?: boolean }).__REVIEW__ = true
-await import('../src/content/site.ts')
+const { availableRetailers, temporaryRetailerHref } = await import('../src/content/site.ts')
 const { inventory } = await import('../src/content/status.ts')
 
 // Entries of deferred sections (src/config/sections.ts) are reported separately and never block launch.
@@ -56,12 +56,6 @@ if (deferredSections.length) {
 
 console.log('Integrations:')
 for (const [key, value] of Object.entries(integrations)) {
-  // The contact form is displayed only once its endpoint exists. Until then the Contact section
-  // offers the confirmed email as a mailto link, so the endpoint is not a launch requirement.
-  if (key === 'contactEndpoint' && !contactFormEnabled) {
-    console.log(`  - ${key}: not configured (form hidden; email contact shown instead; not required)`)
-    continue
-  }
   // The newsletter section is hidden (src/config/sections.ts) until an account exists, so nothing on
   // the site depends on the endpoint yet. It stays listed as pending, and blocks again on reactivation.
   if (key === 'newsletterEndpoint' && !value && !sections.newsletter.active) {
@@ -70,6 +64,15 @@ for (const [key, value] of Object.entries(integrations)) {
   }
   console.log(`  - ${key}: ${value ?? 'NOT CONFIGURED'}`)
   if (!value) blocking.push(key)
+}
+
+// Retailer destinations are individually optional, but the site needs at least one real purchase link.
+console.log(`
+Retailer links configured: ${availableRetailers.length ? availableRetailers.map((r) => r.label).join(', ') : 'none'}`)
+if (!availableRetailers.length) blocking.push('book.retailers (no purchase link configured)')
+if (temporaryRetailerHref) {
+  console.log(`TEMPORARY retailer destination in use: ${temporaryRetailerHref} (development only; replace with verified retailer URLs and set temporaryRetailerHref to null)`)
+  blocking.push('book.retailers (temporary development destination in use)')
 }
 
 // Private material must never sit in public/ or reach the production output.

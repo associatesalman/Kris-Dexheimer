@@ -1,5 +1,4 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { isReview } from '../config/mode'
 import { FormStatus } from './FormStatus'
 import { MissingNote } from './ContentBlock'
 import { useFormSubmit } from './useFormSubmit'
@@ -11,6 +10,8 @@ type Props = {
   endpoint: string | null
   /** Review-only explanation shown when the form isn't connected. */
   unconfiguredNote: string | false
+  /** Shown (in every build) after a valid submission attempt while no endpoint is connected. Must say nothing was sent. */
+  offlineMessage: string
   validate: Validate
   messages: { success: string; error: string }
   className: string
@@ -20,14 +21,13 @@ type Props = {
 /**
  * Wraps validation and submission.
  * - Endpoint configured: validates, posts, and reports the real result.
- * - Not configured, review mode: validates, then says plainly that nothing was sent.
- * - Not configured, production: renders nothing (the launch check flags it).
+ * - Not configured: the full interface still renders and validates, then says plainly that the
+ *   form is not connected and nothing was sent. It never simulates success. Review mode adds an
+ *   internal note; the launch check lists the missing endpoint as a blocker.
  */
-export function ManagedForm({ endpoint, unconfiguredNote, validate, messages, className, children }: Props) {
+export function ManagedForm({ endpoint, unconfiguredNote, offlineMessage, validate, messages, className, children }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [attemptedOffline, setAttemptedOffline] = useState(false)
-
-  if (!endpoint && !isReview) return null
 
   function onSubmit(e: FormEvent<HTMLFormElement>, submit?: (f: HTMLFormElement) => Promise<void>) {
     e.preventDefault()
@@ -48,14 +48,13 @@ export function ManagedForm({ endpoint, unconfiguredNote, validate, messages, cl
   }
 
   if (!endpoint) {
-    if (!isReview) return null
     return (
       <form className={className} noValidate onSubmit={(e) => onSubmit(e)}>
         {children(errors, clear)}
         <MissingNote compact note={unconfiguredNote} />
         <div role="status" aria-live="polite" className="form-status-region">
           {attemptedOffline && (
-            <p className="form-status form-status--error">Not connected yet: nothing was sent or saved.</p>
+            <p className="form-status form-status--error">{offlineMessage}</p>
           )}
         </div>
       </form>

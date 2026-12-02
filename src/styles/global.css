@@ -534,9 +534,10 @@ main:focus {
 }
 
 .hero__headline {
-  margin: 18px 0 0;
+  /* Slightly more prominent (2026-12-01), still clearly below the “Distilled” title. */
+  margin: 20px 0 0;
   font-family: var(--serif);
-  font-size: clamp(32px, 4.2vw, 50px);
+  font-size: clamp(36px, 4.9vw, 60px);
   font-weight: 500;
   line-height: 1.1;
 }
@@ -663,76 +664,209 @@ main:focus {
 }
 
 /* ==========================================================================
-   About the Book
+   The book + excerpt: matches public/refrence-section.png (the sample's dark
+   theme). Fraunces / Work Sans, background #151311, cream text #f5f0e4,
+   muted #b3ab9b, line #3a352e, coral #e4573d.
    ========================================================================== */
+
+.book {
+  --s-bg: #151311;
+  --s-ink: #f5f0e4;
+  --s-mute: #b3ab9b;
+  --s-line: #3a352e;
+  --s-serif: 'Fraunces', Georgia, serif;
+  --s-sans: 'Work Sans', system-ui, sans-serif;
+  padding: 96px 0;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font: 400 18px/1.65 var(--s-sans);
+  /* Separates it from the cream “A Light in the Darkness” section above. */
+  border-top: 1px solid var(--s-line);
+}
+
+.section--cream + .book {
+  border-top: 1px solid var(--s-line);
+}
+
+/* The reference's own container: 1040px wide with 24px side padding. */
+.book .wrap {
+  max-width: 1040px;
+  padding: 0 24px;
+}
 
 .book__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: clamp(40px, 7vw, 96px);
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 64px;
   align-items: start;
 }
 
-.buy {
-  margin-top: 40px;
+.book__grid > * {
+  min-width: 0;
 }
 
-.buy__links {
+/* The complete cover, undistorted, with the sample's offset shadow. */
+.book__cover {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  box-shadow: 12px 12px 0 var(--s-line);
+}
+
+.book__title {
+  margin: 0 0 20px;
+  font-family: var(--s-serif);
+  font-size: clamp(34px, 4.5vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.book__opening {
+  margin: 0 0 20px;
+  font-family: var(--s-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.book__desc p {
+  margin: 0 0 1em;
+  color: var(--s-mute);
+}
+
+.book__buy {
+  margin-top: 28px;
+}
+
+.book__buttons {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 14px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.details {
-  margin: 0;
-  border-top: 1px solid var(--line-dark);
+.sbtn {
+  display: inline-block;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  margin: 0 10px 10px 0;
+  padding: 13px 26px;
+  border: 1.5px solid var(--s-ink);
+  background: none;
+  color: var(--s-ink);
+  font: 400 16px/1.65 var(--s-sans);
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.details__row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line-dark);
+.sbtn--fill {
+  background: var(--s-ink);
+  color: var(--s-bg);
 }
 
-.details dt {
-  font-size: 13px;
-  letter-spacing: 0.12em;
+.sbtn:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+
+.book :focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.sbtn:focus-visible {
+  border-color: var(--coral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbtn {
+    transition: none;
+  }
+}
+
+/* Review mode only: status under a button that has no verified URL. */
+.book__buttons li {
+  display: flex;
+  flex-direction: column;
+}
+
+.sbtn__status {
+  margin: -6px 10px 10px 0;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--coral);
+}
+
+/* Review mode only: draft sources folded away so the layout reads as in production. */
+.draft__sources {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.draft__sources summary {
+  cursor: pointer;
   color: var(--on-dark-muted);
-  padding-top: 3px;
 }
 
-.details dd {
-  margin: 0;
-  font-size: 17px;
+/* A button without a URL yet (<a> with no href): same look, not interactive, no hover. */
+.sbtn:not([href]) {
+  cursor: default;
 }
 
+.sbtn:not([href]):hover {
+  border-color: var(--s-ink);
+  background: none;
+  color: var(--s-ink);
+}
+
+.sbtn--fill:not([href]):hover {
+  background: var(--s-ink);
+  color: var(--s-bg);
+}
+
+/* Excerpt between two thin dividers. */
 .excerpt {
-  margin-top: clamp(56px, 7vw, 88px);
-  padding-top: clamp(40px, 5vw, 56px);
-  border-top: 1px solid var(--line-dark);
+  margin-top: 56px;
+  padding: 40px 0;
+  border-top: 1px solid var(--s-line);
+  border-bottom: 1px solid var(--s-line);
+}
+
+.excerpt__heading {
+  margin: 0 0 16px;
+  font-family: var(--s-serif);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .excerpt__text p {
   max-width: 60ch;
-  font-family: var(--serif);
-  font-size: clamp(20px, 2.2vw, 23px);
-  line-height: 1.6;
+  margin: 0 0 1em;
+  font-family: var(--s-serif);
+  font-size: 22px;
+  color: var(--s-mute);
 }
 
-.excerpt__continue {
-  margin-top: 28px;
+.excerpt .sbtn {
+  margin-top: 8px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 780px) {
+  .book {
+    padding: 64px 0;
+  }
+
   .book__grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .book__cover {
+    max-width: 320px;
   }
 }
 
@@ -937,7 +1071,7 @@ main:focus {
 }
 
 /* ==========================================================================
-   Forms (newsletter on cream, contact on charcoal)
+   Forms
    ========================================================================== */
 
 .field-label {
@@ -949,8 +1083,10 @@ main:focus {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
+  min-width: 0;
   padding: 13px 14px;
   border: 1px solid var(--field-dark);
   border-radius: 0;
@@ -965,14 +1101,16 @@ textarea {
 }
 
 input:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+select:focus-visible {
   outline: 2px solid var(--coral);
   outline-offset: 0;
   border-color: var(--coral);
 }
 
 input[aria-invalid='true'],
-textarea[aria-invalid='true'] {
+textarea[aria-invalid='true'],
+select[aria-invalid='true'] {
   border-color: var(--coral);
 }
 
@@ -999,11 +1137,112 @@ textarea[aria-invalid='true'] {
   color: var(--coral);
 }
 
-/* Newsletter */
+/* ==========================================================================
+   Stay in the Loop + Contact: one shared cream section above the footer
+   ========================================================================== */
 
-.newsletter__inner > * {
+.connect {
+  color-scheme: light;
+}
+
+.connect__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(48px, 8vw, 112px);
+  align-items: start;
+}
+
+.connect__grid--single {
+  grid-template-columns: minmax(0, 1fr);
   max-width: 760px;
 }
+
+.connect__col {
+  min-width: 0;
+}
+
+.connect__title {
+  margin-bottom: 20px;
+  font-size: clamp(40px, 5vw, 60px);
+  color: var(--on-cream);
+}
+
+.connect__intro {
+  max-width: 44ch;
+  color: var(--on-cream);
+  font-size: 18px;
+}
+
+.connect__intro p {
+  margin: 0;
+}
+
+/* Simple outlined fields and buttons, black on cream. */
+.connect input,
+.connect textarea,
+.connect select {
+  border: 1.5px solid var(--on-cream);
+  background: transparent;
+  color: var(--on-cream);
+}
+
+.connect input:focus-visible,
+.connect textarea:focus-visible,
+.connect select:focus-visible {
+  outline: 2px solid var(--on-cream);
+  outline-offset: 2px;
+  border-color: var(--on-cream);
+}
+
+.connect input[aria-invalid='true'],
+.connect textarea[aria-invalid='true'],
+.connect select[aria-invalid='true'] {
+  border-color: var(--coral-deep);
+}
+
+.connect .field-error,
+.connect .form-status--error {
+  color: var(--coral-deep);
+}
+
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+.select::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.btn--line {
+  background: transparent;
+  border: 1.5px solid var(--on-cream);
+  color: var(--on-cream);
+  padding: 13px 30px;
+}
+
+.btn--line:hover {
+  background: var(--coral-deep);
+  border-color: var(--coral-deep);
+  color: var(--cream);
+}
+
+/* Newsletter */
 
 .signup {
   margin-top: 32px;
@@ -1013,32 +1252,12 @@ textarea[aria-invalid='true'] {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .signup__row input {
-  flex: 1 1 260px;
+  flex: 1 1 220px;
   width: auto;
-  min-width: 0;
-}
-
-.section--cream input {
-  border-color: var(--field-cream);
-  background: #fbf9f4;
-}
-
-.section--cream input:focus-visible {
-  outline-color: var(--on-cream);
-  border-color: var(--on-cream);
-}
-
-.section--cream input[aria-invalid='true'] {
-  border-color: var(--coral-deep);
-}
-
-.section--cream .field-error,
-.section--cream .form-status--error {
-  color: var(--coral-deep);
 }
 
 .signup__consent {
@@ -1049,43 +1268,16 @@ textarea[aria-invalid='true'] {
 
 /* Contact */
 
-.contact__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: clamp(32px, 7vw, 96px);
-  align-items: start;
-}
-
-/* Email contact (shown while no contact form service is connected) */
-
-.contact__email {
-  padding-top: 18px;
-}
-
-.contact__link {
-  display: inline-block;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--coral);
-  color: var(--on-dark);
-  font: 500 clamp(22px, 3.2vw, 34px)/1.25 var(--serif);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color 0.15s;
-}
-
-.contact__link:hover {
-  color: var(--coral);
-}
-
 .contact-form {
   display: grid;
   gap: 22px;
-  max-width: 600px;
+  margin-top: 32px;
 }
 
-@media (max-width: 760px) {
-  .contact__grid {
+@media (max-width: 860px) {
+  .connect__grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
   }
 }
 
@@ -1153,10 +1345,6 @@ textarea[aria-invalid='true'] {
     width: 72px;
     height: 72px;
   }
-}
-
-.buy__goodreads {
-  margin-top: 16px;
 }
 
 /* ==========================================================================

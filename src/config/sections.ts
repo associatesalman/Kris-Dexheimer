@@ -26,13 +26,14 @@ export const sections = {
     reason: 'Deferred for this iteration at Kris’s request (“leave Spirited on the shelf”); add it back as the release gets closer.',
   },
   /**
-   * Hidden 2026-11-20 because no newsletter account exists yet (Kris confirmed she has none).
-   * Reactivate once a real provider is connected and integrations.newsletterEndpoint is set.
+   * Hidden 2026-11-20 (no newsletter account), restored 2026-12-01 as the left column of the closing
+   * cream section. The provider is still pending: the form validates but says nothing was sent
+   * until integrations.newsletterEndpoint is set.
    */
   newsletter: {
-    active: false,
+    active: true,
     contentPrefix: 'newsletter.',
-    reason: 'Hidden until a newsletter account is connected: Kris has no newsletter account yet (2026-11-20).',
+    reason: 'Restored 2026-12-01; provider still pending (Kris has no newsletter account yet).',
   },
 }
 
