@@ -18,9 +18,9 @@ const newTab = <span className="visually-hidden"> (opens in a new tab)</span>
  */
 function Excerpt() {
   const { paragraphs, heading, placeholder, continueLabel, continueNote } = content.excerpt
-  // Local development / review: the area (heading and dividers) is kept even while the passage is
-  // missing, with no placeholder text. Production shows it only once the real passage exists.
-  if (!visible(paragraphs) && !isReview) return null
+  // While the passage is missing, the area shows the temporary sample line (every build) or, in
+  // local development / review, at least its heading and dividers.
+  if (!visible(paragraphs) && !placeholder && !isReview) return null
   const purchase = availableRetailers[0]
 
   return (
@@ -35,8 +35,8 @@ function Excerpt() {
           </div>
         )}
       </Content>
-      {/* Review / local development only, until the real passage is supplied. */}
-      {__REVIEW__ && !visible(paragraphs) && placeholder && (
+      {/* TEMPORARY sample line (content.excerpt.placeholder), until the real passage is supplied. */}
+      {!visible(paragraphs) && placeholder && (
         <div className="excerpt__text">
           <p>{placeholder}</p>
         </div>
