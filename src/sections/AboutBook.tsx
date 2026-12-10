@@ -35,13 +35,13 @@ function Excerpt() {
           </div>
         )}
       </Content>
-      {/* TEMPORARY sample line (content.excerpt.placeholder), until the real passage is supplied. */}
+      {/* TEMPORARY “Coming soon.” line (content.excerpt.placeholder), until the real passage is supplied. */}
       {!visible(paragraphs) && placeholder && (
         <div className="excerpt__text">
           <p>{placeholder}</p>
         </div>
       )}
-      {purchase ? (
+      {visible(paragraphs) && purchase ? (
         <a className="sbtn" href={purchase.href} target="_blank" rel="noopener">
           {continueLabel}
           {newTab}

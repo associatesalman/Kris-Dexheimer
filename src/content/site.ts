@@ -183,14 +183,14 @@ export const aboutBook = {
         'Kris’s selection: the published Distilled from the top of printed page 1 through the end of the first paragraph on printed page 2, ending “Young people started listening to him, and they began to ask these same questions.” That sentence does not occur in the only manuscript on file (Distilled.pdf, an early ~20,000-word draft with no printed page numbers), so the passage cannot be located there. Needs the published Distilled text or final manuscript with printed page numbers. The earlier fable excerpt from the draft was withdrawn and must not be reused.',
     ),
     /**
-     * TEMPORARY SAMPLE COPY (user instruction 2026-12-01), text taken from the reference sample.
-     * NOT the manuscript excerpt and NOT client-approved book text. Shown in the excerpt area in
+     * TEMPORARY LINE (Kris, 2026-12-10: “Coming soon.”), replacing the earlier sample copy.
+     * NOT the manuscript excerpt. The continue-reading link stays hidden while it is shown. Shown in the excerpt area in
      * every build (production included, for this iteration) while book.excerpt is missing.
      * `npm run check:launch` blocks launch while it is set. Replace before final sign-off by
      * supplying the real passage in `paragraphs` above, then set this to null.
      */
     placeholder:
-      'Placeholder: the opening lines of Chapter One appear here, set large and easy to read, with a link to continue.' as
+      'Coming soon.' as
         | string
         | null,
     /** Shown below the excerpt only when both the excerpt and a real purchase URL exist. */
@@ -317,11 +317,14 @@ export const newsletter = {
   /** Supplied in the 2026-12-01 instructions. The provider is still PENDING (see integrations.newsletterEndpoint). */
   intro: approved<string[]>(
     'newsletter.intro',
-    ['News, excerpts and the occasional note from Kris. No pop-ups, ever.'],
-    'BRIEF 2026-12-01: newsletter description supplied in the latest instructions',
+    ['News, excerpts and the occasional note from Kris.'],
+    'BRIEF 2026-12-01: newsletter description supplied in the latest instructions; closing sentence removed per Kris (2026-12-10)',
   ),
   emailLabel: 'Email address',
   submitLabel: 'Sign up',
+  /** Shown instead of the sign-up form while integrations.formsEnabled.newsletter is false (Kris, 2026-12-10). */
+  mailtoLabel: 'Email Kris for Updates',
+  mailtoHref: 'mailto:dexheimer.kris@gmail.com?subject=Book%20Updates',
   consent: missing<string>(
     'newsletter.consent',
     __REVIEW__ && 'Consent wording and a privacy notice link. Suggested draft: “Occasional emails from Kris. Unsubscribe anytime.”',
@@ -339,6 +342,9 @@ export const contact = {
   email: approved<string>('contact.email', 'dexheimer.kris@gmail.com', 'CLIENT 2026-11-20: contact email confirmed by Kris'),
   subjectOptions: ['General enquiry', 'Book enquiry', 'Other'],
   submitLabel: 'Send Message',
+  /** Shown instead of the contact form while integrations.formsEnabled.contact is false (Kris, 2026-12-10). */
+  mailtoLabel: 'Email Kris',
+  mailtoHref: 'mailto:dexheimer.kris@gmail.com',
 }
 
 export const upsideOfDown = {

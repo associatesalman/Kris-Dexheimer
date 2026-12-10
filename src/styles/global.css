@@ -1242,6 +1242,11 @@ select[aria-invalid='true'] {
   color: var(--cream);
 }
 
+/* Mailto action shown while a form is switched off (integrations.formsEnabled). */
+.connect__action {
+  margin: 32px 0 0;
+}
+
 /* Newsletter */
 
 .signup {

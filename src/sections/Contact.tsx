@@ -29,69 +29,77 @@ export function Contact() {
       </h2>
       <Paragraphs entry={content.intro} className="connect__intro" />
 
-      <ManagedForm
-        className="contact-form"
-        endpoint={integrations.contactEndpoint}
-        unconfiguredNote={
-          __REVIEW__ &&
-          `Not connected: no contact form service is configured yet. Intended delivery inbox: ${content.email.value}. An email address alone is not a submission endpoint; set integrations.contactEndpoint once a service (e.g. Formspree, Netlify Forms) delivers to that inbox.`
-        }
-        offlineMessage="This form isn’t connected yet, so your message was not sent. Please try again later."
-        validate={validate}
-        messages={{
-          success: 'Thank you. Your message has been sent.',
-          error: 'Sorry, your message could not be sent. Please try again in a moment.',
-        }}
-      >
-        {(errors, clear) => (
-          <>
-            <div className="field">
-              <label htmlFor="contact-name" className="field-label">
-                Name
-              </label>
-              <input id="contact-name" name="name" type="text" autoComplete="name" required onInput={() => clear('name')} {...errorProps(errors, 'contact-name', 'name')} />
-              <FieldError id="contact-name" message={errors.name} />
-            </div>
-            <div className="field">
-              <label htmlFor="contact-email" className="field-label">
-                Email address
-              </label>
-              <input id="contact-email" name="email" type="email" autoComplete="email" required onInput={() => clear('email')} {...errorProps(errors, 'contact-email', 'email')} />
-              <FieldError id="contact-email" message={errors.email} />
-            </div>
-            <div className="field">
-              <label htmlFor="contact-subject" className="field-label">
-                Subject
-              </label>
-              <div className="select">
-                <select id="contact-subject" name="subject" required defaultValue="" onChange={() => clear('subject')} {...errorProps(errors, 'contact-subject', 'subject')}>
-                  <option value="" disabled>
-                    Choose a subject
-                  </option>
-                  {content.subjectOptions.map((o) => (
-                    <option key={o} value={o}>
-                      {o}
-                    </option>
-                  ))}
-                </select>
+      {integrations.formsEnabled.contact ? (
+        <ManagedForm
+          className="contact-form"
+          endpoint={integrations.contactEndpoint}
+          unconfiguredNote={
+            __REVIEW__ &&
+            `Not connected: no contact form service is configured yet. Intended delivery inbox: ${content.email.value}. An email address alone is not a submission endpoint; set integrations.contactEndpoint once a service (e.g. Formspree, Netlify Forms) delivers to that inbox.`
+          }
+          offlineMessage="This form isn’t connected yet, so your message was not sent. Please try again later."
+          validate={validate}
+          messages={{
+            success: 'Thank you. Your message has been sent.',
+            error: 'Sorry, your message could not be sent. Please try again in a moment.',
+          }}
+        >
+          {(errors, clear) => (
+            <>
+              <div className="field">
+                <label htmlFor="contact-name" className="field-label">
+                  Name
+                </label>
+                <input id="contact-name" name="name" type="text" autoComplete="name" required onInput={() => clear('name')} {...errorProps(errors, 'contact-name', 'name')} />
+                <FieldError id="contact-name" message={errors.name} />
               </div>
-              <FieldError id="contact-subject" message={errors.subject} />
-            </div>
-            <div className="field">
-              <label htmlFor="contact-message" className="field-label">
-                Message
-              </label>
-              <textarea id="contact-message" name="message" rows={6} required onInput={() => clear('message')} {...errorProps(errors, 'contact-message', 'message')} />
-              <FieldError id="contact-message" message={errors.message} />
-            </div>
-            <div>
-              <button type="submit" className="btn btn--line">
-                {content.submitLabel}
-              </button>
-            </div>
-          </>
-        )}
-      </ManagedForm>
+              <div className="field">
+                <label htmlFor="contact-email" className="field-label">
+                  Email address
+                </label>
+                <input id="contact-email" name="email" type="email" autoComplete="email" required onInput={() => clear('email')} {...errorProps(errors, 'contact-email', 'email')} />
+                <FieldError id="contact-email" message={errors.email} />
+              </div>
+              <div className="field">
+                <label htmlFor="contact-subject" className="field-label">
+                  Subject
+                </label>
+                <div className="select">
+                  <select id="contact-subject" name="subject" required defaultValue="" onChange={() => clear('subject')} {...errorProps(errors, 'contact-subject', 'subject')}>
+                    <option value="" disabled>
+                      Choose a subject
+                    </option>
+                    {content.subjectOptions.map((o) => (
+                      <option key={o} value={o}>
+                        {o}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <FieldError id="contact-subject" message={errors.subject} />
+              </div>
+              <div className="field">
+                <label htmlFor="contact-message" className="field-label">
+                  Message
+                </label>
+                <textarea id="contact-message" name="message" rows={6} required onInput={() => clear('message')} {...errorProps(errors, 'contact-message', 'message')} />
+                <FieldError id="contact-message" message={errors.message} />
+              </div>
+              <div>
+                <button type="submit" className="btn btn--line">
+                  {content.submitLabel}
+                </button>
+              </div>
+            </>
+          )}
+        </ManagedForm>
+      ) : (
+        <p className="connect__action">
+          <a className="btn btn--line" href={content.mailtoHref}>
+            {content.mailtoLabel}
+          </a>
+        </p>
+      )}
     </div>
   )
 }

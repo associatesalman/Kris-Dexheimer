@@ -72,8 +72,8 @@ Retailer links configured: ${availableRetailers.length ? availableRetailers.map(
 if (!availableRetailers.length) blocking.push('book.retailers (no purchase link configured)')
 const excerptPlaceholder = (await import('../src/content/site.ts')).aboutBook.excerpt.placeholder
 if (excerptPlaceholder) {
-  console.log(`TEMPORARY excerpt sample copy displayed: “${excerptPlaceholder}” (not the manuscript excerpt; replace before sign-off)`)
-  blocking.push('book.excerpt (temporary sample copy displayed)')
+  console.log(`TEMPORARY excerpt line displayed: “${excerptPlaceholder}” (not the manuscript excerpt; replace before sign-off)`)
+  blocking.push('book.excerpt (temporary line displayed)')
 }
 if (temporaryRetailerHref) {
   console.log(`TEMPORARY retailer destination in use: ${temporaryRetailerHref} (development only; replace with verified retailer URLs and set temporaryRetailerHref to null)`)

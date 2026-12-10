@@ -24,41 +24,49 @@ export function Newsletter() {
       </h2>
       <Paragraphs entry={content.intro} className="connect__intro" />
 
-      <ManagedForm
-        className="signup"
-        endpoint={integrations.newsletterEndpoint}
-        unconfiguredNote={__REVIEW__ && 'Pending: Kris confirmed (2026-11-20) she does not have a newsletter account yet, so no provider is set up and this form is not connected. Consent wording is also still to be approved.'}
-        offlineMessage="Sign-up isn’t open yet. This form is not connected, so your email address was not sent or saved."
-        validate={validate}
-        messages={{
-          success: 'Thank you for signing up.',
-          error: 'Sorry, something went wrong. Please try again in a moment.',
-        }}
-      >
-        {(errors, clear) => (
-          <>
-            <label htmlFor="newsletter-email" className="field-label">
-              {content.emailLabel}
-            </label>
-            <div className="signup__row">
-              <input
-                id="newsletter-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                onInput={() => clear('email')}
-                {...errorProps(errors, 'newsletter-email', 'email')}
-              />
-              <button type="submit" className="btn btn--line">
-                {content.submitLabel}
-              </button>
-            </div>
-            <FieldError id="newsletter-email" message={errors.email} />
-            <Content entry={content.consent}>{(text) => <p className="signup__consent">{text}</p>}</Content>
-          </>
-        )}
-      </ManagedForm>
+      {integrations.formsEnabled.newsletter ? (
+        <ManagedForm
+          className="signup"
+          endpoint={integrations.newsletterEndpoint}
+          unconfiguredNote={__REVIEW__ && 'Pending: Kris confirmed (2026-11-20) she does not have a newsletter account yet, so no provider is set up and this form is not connected. Consent wording is also still to be approved.'}
+          offlineMessage="Sign-up isn’t open yet. This form is not connected, so your email address was not sent or saved."
+          validate={validate}
+          messages={{
+            success: 'Thank you for signing up.',
+            error: 'Sorry, something went wrong. Please try again in a moment.',
+          }}
+        >
+          {(errors, clear) => (
+            <>
+              <label htmlFor="newsletter-email" className="field-label">
+                {content.emailLabel}
+              </label>
+              <div className="signup__row">
+                <input
+                  id="newsletter-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  onInput={() => clear('email')}
+                  {...errorProps(errors, 'newsletter-email', 'email')}
+                />
+                <button type="submit" className="btn btn--line">
+                  {content.submitLabel}
+                </button>
+              </div>
+              <FieldError id="newsletter-email" message={errors.email} />
+              <Content entry={content.consent}>{(text) => <p className="signup__consent">{text}</p>}</Content>
+            </>
+          )}
+        </ManagedForm>
+      ) : (
+        <p className="connect__action">
+          <a className="btn btn--line" href={content.mailtoHref}>
+            {content.mailtoLabel}
+          </a>
+        </p>
+      )}
     </div>
   )
 }

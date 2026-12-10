@@ -34,9 +34,16 @@ export const integrations: {
    * null the form validates, then says the message was not sent. Required for launch.
    */
   contactEndpoint: string | null
+  /**
+   * Whether each form is rendered. Both OFF since 2026-12-10 (Kris): the columns show a mailto
+   * link instead. The form components, validation and endpoint settings are kept intact; set the
+   * flag back to true (with a real endpoint) to reactivate a form.
+   */
+  formsEnabled: { newsletter: boolean; contact: boolean }
 } = {
   newsletterEndpoint: null,
   contactEndpoint: null,
+  formsEnabled: { newsletter: false, contact: false },
 }
 
 export const siteDomain = 'krisdexheimer.com'
